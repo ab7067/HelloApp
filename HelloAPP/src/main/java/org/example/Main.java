@@ -1,10 +1,21 @@
 package org.example;
-public class Main{
-    public static void main( String[] args){
-        String name = "Aditi";
-        if (args.length>0){
-            name=args[0];
+
+public class Main {
+    public static void main(String[] args) {
+        StringBuilder nameBuilder = new StringBuilder();
+
+        if (args.length == 0) {
+            nameBuilder.append("World");
+        } else {
+            for (int i = 0; i < args.length; i++) {
+                nameBuilder.append(args[i]);
+                if (i < args.length - 1) {
+                    nameBuilder.append(", ");
+                }
+            }
         }
-        System.out.println("Hello, Aditi!");
+
+        String name = nameBuilder.toString();
+        System.out.println("Hello " + name);
     }
 }
